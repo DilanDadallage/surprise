@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Eternal Valentine ❤️</title>
+    <!-- Premium Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Outfit:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <style>
+        /* design system */
+        :root {
+            --primary-pink: #ff85a2;
+            --rose: #ff4d6d;
+            --lavender: #a29bfe;
+            --peach: #ffbe88;
+            --cream: #fff9f9;
+            --glass: rgba(255, 255, 255, 0.2);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --transition-speed: 1.2s;
+            --soft-shadow: 0 15px 35px rgba(255, 77, 109, 0.15);
+            --deep-shadow: 0 25px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            font-family: 'Outfit', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: #000;
+            position: relative;
+        }
+
+        /* backgrounds */
+        .bg-engine {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -10;
+        }
+
+        .bg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity var(--transition-speed) ease-in-out, transform 10s ease;
+            transform: scale(1.1);
+        }
+
+        .bg-layer.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .stage1-bg {
+            background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+        }
+
+        .stage2-bg {
+            background: linear-gradient(135deg, #e9defa 0%, #fbfcdb 100%);
+        }
+
+        .stage3-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .finale-bg {
+            background: radial-gradient(circle, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        /* particles */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* card */
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1.5px solid var(--glass-border);
+            border-radius: 45px;
+            padding: 3.5rem;
+            width: 90%;
+            max-width: 550px;
+            text-align: center;
+            box-shadow: var(--deep-shadow);
+            position: relative;
+            z-index: 10;
+            animation: cardEntrance 1.8s cubic-bezier(0.23, 1, 0.32, 1);
+            transition: transform 0.6s ease;
+        }
+
+        /* typography */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--rose);
+            margin-bottom: 1rem;
+            opacity: 1;
+            transition: opacity 0.8s ease;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #444;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            transition: opacity 0.8s ease;
+        }
+
+        /* visuals */
+        #visual-center {
+            height: 220px;
+            margin-bottom: 3rem;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .illustration {
+            width: 200px;
+            height: 200px;
+            border-radius: 35px;
+            object-fit: cover;
+            border: 8px solid #fff;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            position: absolute;
+            transition: opacity 1s, transform 1s;
+            opacity: 0;
+            transform: scale(0.8) rotate(-5deg);
+        }
+
+        .illustration.active {
+            opacity: 1;
+            transform: scale(1) rotate(0);
+            animation: heroFloat 5s ease-in-out infinite;
+        }
+
+        @keyframes heroFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        /* buttons */
+        .hub {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2.5rem;
+            min-height: 100px;
+            position: relative;
+        }
+
+        .btn {
+            padding: 1.3rem 3.5rem;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-family: 'Outfit', sans-serif;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff85a2, #ff4d6d);
+            color: #fff;
+            z-index: 10;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.1) translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 77, 109, 0.4);
+        }
+
+        .btn-no {
+            background: #fff;
+            color: #ff4d6d;
+            border: 2.5px solid #ffcad4;
+            z-index: 5;
+        }
+
+        /* letters */
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .letter {
+            background: #fff;
+            padding: 4rem;
+            border-radius: 50px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+            transform: translateY(50px);
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.active .letter {
+            transform: translateY(0);
+        }
+
+        .close {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            font-size: 2.5rem;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: scale(0.9) translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .cursor-trail {
+            position: fixed;
+            pointer-events: none;
+            width: 8px;
+            height: 8px;
+            background: var(--primary-pink);
+            border-radius: 50%;
+            z-index: 9999;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="bg-engine">
+        <div class="bg-layer stage1-bg active" id="bg1"></div>
+        <div class="bg-layer stage2-bg" id="bg2"></div>
+        <div class="bg-layer stage3-bg" id="bg3"></div>
+        <div class="bg-layer finale-bg" id="bg4"></div>
+    </div>
+
+    <canvas id="particle-canvas"></canvas>
+
+    <main class="card">
+        <div id="visual-center">
+            <img src="cat_teddy.png" class="illustration active" id="img1">
+            <img src="stage2.png" class="illustration" id="img2">
+            <img src="stage3.png" class="illustration" id="img3">
+            <img src="finale.png" class="illustration" id="img4">
+        </div>
+
+        <h1 id="title">Will you be my Valentine? 💖</h1>
+        <p class="subtitle" id="subtitle">I made this little surprise just for you, because you make my world brighter.
+        </p>
+
+        <div class="hub" id="hub">
+            <button class="btn btn-yes" id="yesBtn" onclick="nextStage()">Yes</button>
+            <button class="btn btn-no" id="noBtn">No</button>
+        </div>
+
+        <div id="finale-hub" style="display:none">
+            <button class="btn btn-yes" style="width:100%" onclick="openNote()">Open my love note 💌</button>
+        </div>
+    </main>
+
+    <div class="modal" id="modal">
+        <div class="letter">
+            <span class="close" onclick="closeNote()">&times;</span>
+            <h2 style="font-family:'Dancing Script'; color:#ff4d6d; font-size:3rem; margin-bottom:2rem">My Dearest
+                Heart...</h2>
+            <p style="font-style:italic; line-height:1.8; color:#444">
+                From the moment you came into my life, everything started feeling softer, brighter, and more meaningful.
+                Your smile brings peace to my heart, your laughter makes every moment warmer, and the thought of
+                building memories with you makes life feel beautiful. This little page is only a tiny reflection
+                of how special you are to me. ❤️
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let stage = 1;
+        const config = [
+            null,
+            { t: "Will you be my Valentine? 💖", s: "I made this little surprise just for you, because you make my world brighter.", p: "hearts" },
+            { t: "Build memories together? 🥺✨", s: "To grow together, support each other, and turn little moments into something unforgettable.", p: "petals" },
+            { t: "Fall deeper in love? 💕🌙", s: "With endless smiles, warm hugs, silly moments, and a love story that keeps getting more beautiful.", p: "stars" }
+        ];
+
+        function nextStage() {
+            if (stage < 3) {
+                const oldImg = document.getElementById(`img${stage}`);
+                const oldBg = document.getElementById(`bg${stage}`);
+                stage++;
+                const newImg = document.getElementById(`img${stage}`);
+                const newBg = document.getElementById(`bg${stage}`);
+                const yes = document.getElementById('yesBtn');
+
+                oldImg.classList.remove('active');
+                oldBg.classList.remove('active');
+
+                document.getElementById('title').style.opacity = '0';
+                document.getElementById('subtitle').style.opacity = '0';
+
+                setTimeout(() => {
+                    document.getElementById('title').innerText = config[stage].t;
+                    document.getElementById('subtitle').innerText = config[stage].s;
+                    document.getElementById('title').style.opacity = '1';
+                    document.getElementById('subtitle').style.opacity = '1';
+                    newImg.classList.add('active');
+                    newBg.classList.add('active');
+                    yes.style.transform = `scale(${1 + (stage - 1) * 0.3})`;
+                    mood = config[stage].p;
+                }, 600);
+            } else {
+                showFinale();
+            }
+        }
+
+        function showFinale() {
+            document.querySelectorAll('.illustration, .bg-layer').forEach(e => e.classList.remove('active'));
+            document.getElementById('img4').classList.add('active');
+            document.getElementById('bg4').classList.add('active');
+            document.getElementById('title').innerText = "Yaaay! Happy Valentine's! ❤️✨";
+            document.getElementById('subtitle').innerText = "Let's make the sweetest memories together.";
+            document.getElementById('hub').style.display = 'none';
+            document.getElementById('finale-hub').style.display = 'block';
+            mood = 'magic';
+        }
+
+        /* dodging */
+        const no = document.getElementById('noBtn');
+        let nx = 0, ny = 0;
+        document.addEventListener('mousemove', (e) => {
+            if (stage > 3) return;
+            const r = no.getBoundingClientRect();
+            const cx = r.left + r.width / 2;
+            const cy = r.top + r.height / 2;
+            const d = Math.hypot(e.clientX - cx, e.clientY - cy);
+            if (d < 140) {
+                const a = Math.atan2(cy - e.clientY, cx - e.clientX);
+                const p = 140 - d + 70;
+                nx += Math.cos(a) * p;
+                ny += Math.sin(a) * p;
+
+                const gx = (window.innerWidth / 2) + nx - r.width / 2;
+                const gy = (window.innerHeight / 2) + ny - r.height / 2;
+                if (gx < 50 || gx > window.innerWidth - r.width - 50) nx -= Math.cos(a) * p * 2;
+                if (gy < 50 || gy > window.innerHeight - r.height - 50) ny -= Math.sin(a) * p * 2;
+
+                no.style.transform = `translate(${nx}px, ${ny}px)`;
+            }
+        });
+
+        /* particles */
+        const canvas = document.getElementById('particle-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mood = 'hearts';
+
+        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', resize); resize();
+
+        class P {
+            constructor() { this.init(); }
+            init() {
+                this.x = Math.random() * canvas.width;
+                this.y = canvas.height + 50;
+                this.s = Math.random() * 15 + 10;
+                this.v = Math.random() * 2 + 1;
+                this.o = Math.random() * 0.5 + 0.3;
+                this.c = this.getChar();
+            }
+            getChar() {
+                if (mood === 'hearts') return ['❤️', '💖', '💕'][Math.floor(Math.random() * 3)];
+                if (mood === 'petals') return ['🌸', '🌷', '💮'][Math.floor(Math.random() * 3)];
+                if (mood === 'stars') return ['✨', '⭐', '🌙'][Math.floor(Math.random() * 3)];
+                return '✨';
+            }
+            update() { this.y -= this.v; if (this.y < -50) this.init(); }
+            draw() { ctx.globalAlpha = this.o; ctx.font = `${this.s}px Outfit`; ctx.fillText(this.c, this.x, this.y); }
+        }
+
+        for (let i = 0; i < 40; i++) particles.push(new P());
+        function anim() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(anim); }
+        anim();
+
+        /* interaction */
+        function openNote() { document.getElementById('modal').classList.add('active'); }
+        function closeNote() { document.getElementById('modal').classList.remove('active'); }
+
+        document.addEventListener('mousemove', (e) => {
+            const t = document.createElement('div');
+            t.className = 'cursor-trail';
+            t.style.left = e.clientX + 'px'; t.style.top = e.clientY + 'px';
+            document.body.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 400); }, 50);
+        });
+    </script>
+</body>
+
+</html>
